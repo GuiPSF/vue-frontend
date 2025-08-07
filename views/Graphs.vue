@@ -14,10 +14,10 @@ const selectedEquipment = computed(() => store.state.selectedEquipment)
 
 <template>
   <div class="container">
+    <SelectionDrop />
     <Gauge />
     <hr>
     <h1>Vazão/tempo - {{selectedEquipment}}</h1>
-    <SelectionDrop />
     <LineGraph :selected-equipment="selectedEquipment"/>
 
   </div>

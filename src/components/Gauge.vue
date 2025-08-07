@@ -11,12 +11,10 @@ const bombas = computed(() => {
   return local ? JSON.parse(local) : [];
 });
 
-const valorAtual2 = computed(() => {
+const valorAtual = computed(() => {
   const bomba = bombas.value.find(b => b.equipamento === selectedEquipment.value);
   return bomba ? bomba.vazao : 0;
 });
-
-const valorAtual = computed(() => store.state.instantValue);
 
 const option = computed(() => ({
   series: [
@@ -64,7 +62,7 @@ const option = computed(() => ({
       },
       data: [
         {
-          value: valorAtual2.value
+          value: valorAtual.value
         }
       ]
     }

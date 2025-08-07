@@ -3,7 +3,6 @@ import axios from "axios";
 
 export default createStore({
   state: {
-    instantValue: 0,
     instantValue2: [
       {
         equipamento: "BOMBA_1",
@@ -18,12 +17,11 @@ export default createStore({
         vazao: 0,
       },
     ],
-    values: [],
     selectedEquipment: "-",
   },
   mutations: {
     generateValue(state, value) {
-      for (var i = 0; i <= 2; i++) {
+      for (let i = 0; i <= 2; i++) {
         if (state.instantValue2[i].equipamento === state.selectedEquipment) {
           state.instantValue2[i].vazao = value;
           localStorage.setItem(
@@ -32,49 +30,39 @@ export default createStore({
           );
         }
       }
-      state.instantValue = value;
-      localStorage.setItem("instantValue", state.instantValue);
     },
-
     loadInstantValue(state, value) {
       console.log(value);
-      state.instantValue = value;
+      state.instantValue2 = value;
     },
     setSelectedEquipment(state, value) {
       state.selectedEquipment = value;
     },
   },
   actions: {
-    generateValue({ commit }, selectedEquipment) {
+    generateValue({ commit, state }) {
       const randomNumber = Math.round(Math.random() * 1000.0);
-      if (selectedEquipment === "-") {
+      if (state.selectedEquipment === "-") {
         return alert("Please select an equipment!");
       } else {
         axios({
           method: "post",
           url: "http://localhost:7005/dados",
           data: {
-            equipamento: selectedEquipment,
+            equipamento: state.selectedEquipment,
             vazao: randomNumber,
             dataHora: new Date(),
           },
         }).then((response) => {
           console.log(response);
-          //console.log(this.state.instantValue2);
-          //
-          // state.instantValue2.forEach((item, index) => {
-          //   if (item.equipamento[index] === selectedEquipment) {
-          //     item.vazao[index] = response.data.vazao;
-          //     console.log(item.vazao[index]);
-          //   }
-          // });
           commit("generateValue", response.data.vazao);
         });
       }
     },
     loadInstantValue({ commit }) {
-      if (localStorage.getItem("instantValue")) {
-        commit("loadInstantValue", localStorage.getItem("instantValue"));
+      const data = localStorage.getItem("instantValue2");
+      if (data) {
+        commit("loadInstantValue", JSON.parse(data));
       }
     },
     setSelectedEquipment({ commit }, selectedEquipment) {
