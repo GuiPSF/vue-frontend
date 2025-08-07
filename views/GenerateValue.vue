@@ -6,6 +6,7 @@ import { ref } from 'vue';
 const store = useStore();
 const selectedEquipment = ref('BOMBA_1')
 const showSucessMessage = ref(false)
+const instantValue = store.instantValue;
 
 function adicionarValor() {
     console.log(selectedEquipment)
@@ -26,7 +27,7 @@ function adicionarValor() {
         </div>
         <button @click="() => { adicionarValor(); showSucessMessage = true}">Gerar novo valor</button>
         <div v-if="showSucessMessage" class="sucess">
-            <h4>Novo dado adicionado com sucesso na bomba {{ selectedEquipment }}</h4>
+            <h4>Novo dado adicionado com sucesso na {{ selectedEquipment }}</h4>
         </div>
     </div>
 </template>

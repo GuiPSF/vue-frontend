@@ -24,6 +24,8 @@ use([
   CanvasRenderer
 ])
 
+const {selectedEquipment} = defineProps(['selectedEquipment'])
+
 const dados = ref([])
 
 const fetchDados = async () => {
@@ -31,11 +33,15 @@ const fetchDados = async () => {
     const res = await axios.get('http://localhost:7005/dados')
     console.log(res.data)
     dados.value = res.data
-      .filter(d => d.equipamento === 'BOMBA_1')
+    .filter(d => d.equipamento === selectedEquipment)
   } catch (err) {
     console.error('Erro ao buscar dados:', err)
   }
 }
+
+const filteredData = computed(() => {
+  dados.value
+})
 
 const option = computed(() => {
   return {
@@ -72,7 +78,6 @@ onMounted(fetchDados)
 </script>
 
 <template>
-  <h1>Vazão/tempo - Bomba 1</h1>
   <v-chart :option="option" class="chart" autoresize />
 </template>
 
