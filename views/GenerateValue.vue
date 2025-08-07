@@ -2,11 +2,13 @@
 
 import { useStore } from 'vuex/dist/vuex.cjs.js';
 import { ref } from 'vue';
+import SelectionDrop from '../src/components/SelectionDrop.vue';
+import { computed } from 'vue';
 
 const store = useStore();
-const selectedEquipment = ref('BOMBA_1')
 const showSucessMessage = ref(false)
-const instantValue = store.instantValue;
+var selectedEquipment = '-'
+selectedEquipment = computed(() => store.state.selectedEquipment);
 
 function adicionarValor() {
     console.log(selectedEquipment)
@@ -17,15 +19,8 @@ function adicionarValor() {
 
 <template>
     <div class="container">
-        <div>
-            <h4>Selecione a bomba desejada</h4>
-            <select v-model="selectedEquipment">
-                <option value="BOMBA_1">Bomba 1</option>
-                <option value="BOMBA_2">Bomba 2</option>
-                <option value="BOMBA_3">Bomba 3</option>
-            </select>
-        </div>
-        <button @click="() => { adicionarValor(); showSucessMessage = true}">Gerar novo valor</button>
+        <SelectionDrop />
+        <button @click="() => { adicionarValor(); selectedEquipment === '-' ? showSucessMessage = false : showSucessMessage = true }">Gerar novo valor</button>
         <div v-if="showSucessMessage" class="sucess">
             <h4>Novo dado adicionado com sucesso na {{ selectedEquipment }}</h4>
         </div>

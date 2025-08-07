@@ -1,9 +1,13 @@
 <script setup>
 import Gauge from '../src/components/Gauge.vue';
 import LineGraph from '../src/components/LineGraph.vue';
-import { ref } from 'vue';
+import { computed } from 'vue';
+import SelectionDrop from '../src/components/SelectionDrop.vue';
+import { useStore } from 'vuex/dist/vuex.cjs.js';
 
-const selectedEquipment = ref('BOMBA_1')
+const store = useStore();
+
+const selectedEquipment = computed(() => store.state.selectedEquipment)
 
 
 </script>
@@ -13,14 +17,7 @@ const selectedEquipment = ref('BOMBA_1')
     <Gauge />
     <hr>
     <h1>Vazão/tempo - {{selectedEquipment}}</h1>
-        <div>
-      <h4>Selecione a bomba desejada</h4>
-        <select v-model="selectedEquipment">
-            <option value="BOMBA_1">Bomba 1</option>
-            <option value="BOMBA_2">Bomba 2</option>
-            <option value="BOMBA_3">Bomba 3</option>
-        </select>
-      </div>
+    <SelectionDrop />
     <LineGraph :selected-equipment="selectedEquipment"/>
 
   </div>

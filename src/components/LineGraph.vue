@@ -1,9 +1,9 @@
 <script setup>
-import { onMounted, ref, computed } from 'vue'
+import { onMounted, ref, computed, watch } from 'vue'
 import axios from 'axios'
 import { use } from 'echarts/core'
 import VChart from 'vue-echarts'
-
+import { useStore } from 'vuex/dist/vuex.cjs.js';
 import {
   LineChart
 } from 'echarts/charts'
@@ -24,7 +24,8 @@ use([
   CanvasRenderer
 ])
 
-const {selectedEquipment} = defineProps(['selectedEquipment'])
+const store = useStore();
+const selectedEquipment = computed(() => store.state.selectedEquipment)
 
 const dados = ref([])
 
@@ -33,15 +34,12 @@ const fetchDados = async () => {
     const res = await axios.get('http://localhost:7005/dados')
     console.log(res.data)
     dados.value = res.data
-    .filter(d => d.equipamento === selectedEquipment)
+    .filter(d => d.equipamento === selectedEquipment.value)
   } catch (err) {
     console.error('Erro ao buscar dados:', err)
   }
 }
 
-const filteredData = computed(() => {
-  dados.value
-})
 
 const option = computed(() => {
   return {
@@ -74,7 +72,13 @@ const option = computed(() => {
   }
 })
 
-onMounted(fetchDados)
+watch(selectedEquipment, () =>{
+  fetchDados();
+})
+
+onMounted(() => {
+  fetchDados()
+})
 </script>
 
 <template>

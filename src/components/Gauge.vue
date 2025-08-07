@@ -5,6 +5,17 @@ import VChart from 'vue-echarts';
 
 const store = useStore();
 
+const selectedEquipment = computed(() => store.state.selectedEquipment)
+const bombas = computed(() => {
+  const local = localStorage.getItem("instantValue2");
+  return local ? JSON.parse(local) : [];
+});
+
+const valorAtual2 = computed(() => {
+  const bomba = bombas.value.find(b => b.equipamento === selectedEquipment.value);
+  return bomba ? bomba.vazao : 0;
+});
+
 const valorAtual = computed(() => store.state.instantValue);
 
 const option = computed(() => ({
@@ -27,7 +38,7 @@ const option = computed(() => ({
       axisTick: {
         show: false
       },
-      splitLine: {
+      splitLine: {  
         length: 15,
         lineStyle: {
           width: 2,
@@ -53,7 +64,7 @@ const option = computed(() => ({
       },
       data: [
         {
-          value: valorAtual.value
+          value: valorAtual2.value
         }
       ]
     }
@@ -62,7 +73,7 @@ const option = computed(() => ({
 </script>
 
 <template>
-    <h1>Valor Atual</h1>
+    <h1>Valor Atual - {{ selectedEquipment }}</h1>
     <v-chart class="chart" :option="option" autoresize />
 </template>
 
