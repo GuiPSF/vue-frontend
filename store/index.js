@@ -47,7 +47,7 @@ export default createStore({
       } else {
         axios({
           method: "post",
-          url: "http://localhost:7005/dados",
+          url: "http://45.93.100.195:7005/dados",
           data: {
             equipamento: state.selectedEquipment,
             vazao: randomNumber,
