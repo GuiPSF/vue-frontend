@@ -32,7 +32,6 @@ export default createStore({
       }
     },
     loadInstantValue(state, value) {
-      console.log(value);
       state.instantValue2 = value;
     },
     setSelectedEquipment(state, value) {
@@ -48,13 +47,13 @@ export default createStore({
         axios({
           method: "post",
           url: "http://45.93.100.195:7005/dados",
+          //url: "http://localhost:7005/dados",
           data: {
             equipamento: state.selectedEquipment,
             vazao: randomNumber,
             dataHora: new Date(),
           },
         }).then((response) => {
-          console.log(response);
           commit("generateValue", response.data.vazao);
         });
       }

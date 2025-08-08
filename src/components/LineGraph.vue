@@ -31,8 +31,9 @@ const dados = ref([])
 
 const fetchDados = async () => {
   try {
-    const res = await axios.get('http://45.93.100.195:7005/dados')
-    console.log(res.data)
+    const res = await axios
+    .get('http://45.93.100.195:7005/dados')
+    //.get('http://localhost:7005/dados')
     dados.value = res.data
     .filter(d => d.equipamento === selectedEquipment.value)
   } catch (err) {

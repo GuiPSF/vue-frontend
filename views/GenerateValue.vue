@@ -11,7 +11,6 @@ var selectedEquipment = '-'
 selectedEquipment = computed(() => store.state.selectedEquipment);
 
 function adicionarValor() {
-    console.log(selectedEquipment)
     store.dispatch('generateValue', selectedEquipment.value);
 }
 
