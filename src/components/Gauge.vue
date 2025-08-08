@@ -64,14 +64,19 @@ const option = computed(() => ({
         {
           value: valorAtual.value
         }
-      ]
+      ],
+      detail: {
+        formatter: '{value} m³/h',
+        fontSize: 30,
+        color: '#999'
+      },
     }
   ]
 }));
 </script>
 
 <template>
-    <h1>Valor Atual - {{ selectedEquipment }}</h1>
+    <h1>Vazão - {{ selectedEquipment }}</h1>
     <v-chart class="chart" :option="option" autoresize />
 </template>
 

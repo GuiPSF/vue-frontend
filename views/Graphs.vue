@@ -7,7 +7,7 @@ import { useStore } from 'vuex/dist/vuex.cjs.js';
 
 const store = useStore();
 
-const selectedEquipment = computed(() => store.state.selectedEquipment)
+const selectedEquipment = computed(() => store.state.selectedEquipment ?? '-')
 
 
 </script>
@@ -15,11 +15,11 @@ const selectedEquipment = computed(() => store.state.selectedEquipment)
 <template>
   <div class="container">
     <SelectionDrop />
-    <Gauge />
-    <hr>
-    <h1>Vazão/tempo - {{selectedEquipment}}</h1>
-    <LineGraph :selected-equipment="selectedEquipment"/>
-
+    <div v-if="selectedEquipment !== '-'">
+      <Gauge />
+      <hr>
+      <LineGraph :selected-equipment="selectedEquipment"/>
+    </div>
   </div>
 </template>
 

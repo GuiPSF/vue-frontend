@@ -49,11 +49,11 @@ const option = computed(() => {
       data: dados.value.map(item =>
         new Date(item.dataHora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
       ),
-      name: 'Tempo',
+      name: 'Tempo (T)',
     },
     yAxis: {
       type: 'value',
-      name: 'Vazão',
+      name: 'Vazão (Q)',
     },
     tooltip: {
       trigger: 'axis'
@@ -83,6 +83,7 @@ onMounted(() => {
 </script>
 
 <template>
+  <h1>Vazão/Tempo - {{selectedEquipment}}</h1>
   <v-chart :option="option" class="chart" autoresize />
 </template>
 

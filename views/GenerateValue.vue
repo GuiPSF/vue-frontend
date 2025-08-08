@@ -3,16 +3,19 @@
 import { useStore } from 'vuex/dist/vuex.cjs.js';
 import { ref } from 'vue';
 import SelectionDrop from '../src/components/SelectionDrop.vue';
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 
 const store = useStore();
 const showSucessMessage = ref(false)
-var selectedEquipment = '-'
-selectedEquipment = computed(() => store.state.selectedEquipment);
+const selectedEquipment = computed(() => store.state.selectedEquipment);
 
 function adicionarValor() {
     store.dispatch('generateValue', selectedEquipment.value);
 }
+
+onMounted(() => {
+  store.commit('resetSelectedEquipment');
+});
 
 </script>
 

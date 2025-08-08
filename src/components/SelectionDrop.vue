@@ -16,7 +16,7 @@ function setSelectedEquipment() {
     <div>
       <h4>Selecione a bomba</h4>
         <select @change="setSelectedEquipment" v-model="selectedEquipment">
-            <option :hidden="selectedEquipment" selected value="-">-</option>
+            <option :hidden="selectedEquipment" selected value='-'>-</option>
             <option value="BOMBA_1">Bomba 1</option>
             <option class="even" value="BOMBA_2">Bomba 2</option>
             <option value="BOMBA_3">Bomba 3</option>

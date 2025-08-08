@@ -37,6 +37,9 @@ export default createStore({
     setSelectedEquipment(state, value) {
       state.selectedEquipment = value;
     },
+    resetSelectedEquipment(state) {
+      state.selectedEquipment = "-";
+    },
   },
   actions: {
     generateValue({ commit, state }) {
